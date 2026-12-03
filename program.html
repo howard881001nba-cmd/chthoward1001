@@ -3,84 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How It Works | PulseCoach AI</title>
+  <title>Client Insights Dashboard | InsightChat AI</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d42;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--card); padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); text-decoration: none; }
-    .nav-btn { background: #e2e8f0; color: var(--text); padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; }
-    .nav-btn:hover { background: #cbd5e1; }
-
-    .container { max-width: 1000px; margin: 3.5rem auto; padding: 0 5%; }
-    .page-header { text-align: center; margin-bottom: 3rem; }
-    .page-header h1 { font-size: 2.3rem; margin-bottom: 0.8rem; }
-    .page-header p { color: var(--muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
-
-    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-    .pillar-card { background: var(--card); padding: 2rem; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border-top: 4px solid var(--primary); }
-    .pillar-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary); }
-    .pillar-card p { color: var(--muted); }
-
-    .prompt-banner { background: #0f172a; color: white; padding: 2.5rem; border-radius: 16px; text-align: center; }
-    .prompt-banner h2 { margin-bottom: 0.8rem; }
-    .prompt-banner p { color: #cbd5e1; max-width: 650px; margin: 0 auto; }
-
-    @media (max-width: 600px) {
-      .pillar-grid { grid-template-columns: 1fr; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; border-bottom: 1px solid var(--border); background: rgba(11, 15, 25, 0.9);
     }
+    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo span { color: var(--primary); }
+    nav a {
+      color: var(--text); text-decoration: none; font-weight: 600;
+      padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.9rem;
+    }
+    nav a:hover { background: var(--primary); border-color: var(--primary); }
+
+    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+    .page-header { margin-bottom: 2rem; }
+    .page-header h1 { font-size: 2.1rem; margin-bottom: 0.4rem; }
+    .page-header p { color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); padding: 1.4rem; border-radius: 12px; }
+    .kpi-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .kpi-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .kpi-sub { font-size: 0.8rem; color: var(--accent); margin-top: 0.2rem; }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; }
+    .panel h2 { font-size: 1.3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .tag { padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+    .tag-pass { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+    .tag-reject { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    .bar-row { margin-bottom: 1rem; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .bar-bg { background: #1e293b; height: 10px; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 6px; }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="index.html" class="logo">PulseCoach AI</a>
-    <a href="index.html" class="nav-btn">&larr; Back to Home</a>
+    <div class="logo">Insight<span>Chat</span> AI</div>
+    <nav>
+      <a href="index.html">← Back to Respondent Study</a>
+    </nav>
   </header>
 
-  <main class="container">
+  <div class="container">
     <div class="page-header">
-      <h1>4 Pillars We Assess Through Natural Chat</h1>
-      <p>Behind the scenes, PulseCoach AI translates your casual conversation into structured fitness and nutrition parameters—no spreadsheets or calorie math required.</p>
+      <h1>B2B Client Insights: Automotive Powertrain Study</h1>
+      <p>Sample executive dashboard showing how unstructured interviews are converted into verified market research data.</p>
     </div>
 
-    <div class="pillar-grid">
-      <div class="pillar-card">
-        <h3>1. Lifestyle &amp; Recovery Rhythm</h3>
-        <p>We ask about your work hours, sleep quality, and daily stress levels so we never prescribe an unrealistic 6-day workout split to a busy professional.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Completion Rate</div>
+        <div class="kpi-value">84.2%</div>
+        <div class="kpi-sub">+46% vs. 25-item static forms</div>
       </div>
-      <div class="pillar-card">
-        <h3>2. Flexible Nutrition Preferences</h3>
-        <p>Instead of rigid meal plans, our AI identifies your eating habits, cultural food preferences, and non-negotiable treats to build a sustainable calorie deficit.</p>
+      <div class="kpi-card">
+        <div class="kpi-label">Prize-Hunter Spam Blocked</div>
+        <div class="kpi-value" style="color: var(--warn);">19.5%</div>
+        <div class="kpi-sub">Saved $1,950 in wasted raffle rewards</div>
       </div>
-      <div class="pillar-card">
-        <h3>3. Movement History &amp; Injury Guardrails</h3>
-        <p>By chatting about past sports or joint discomfort (like lower back or knee sensitivity), the AI filters out high-risk exercises before your first session.</p>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg. Interview Duration</div>
+        <div class="kpi-value" style="color: var(--accent);">2m 15s</div>
+        <div class="kpi-sub">4.6 conversational turns per user</div>
       </div>
-      <div class="pillar-card">
-        <h3>4. Realistic Time &amp; Equipment Budget</h3>
-        <p>Whether you have 20 minutes with dumbbells at home or 60 minutes at a full commercial gym, we tailor volume and intensity to fit your actual life.</p>
+      <div class="kpi-card">
+        <div class="kpi-label">Top EV Adoption Barrier</div>
+        <div class="kpi-value" style="font-size: 1.4rem; padding-top: 0.3rem;">Home Charging</div>
+        <div class="kpi-sub">Cited by 62% of apartment renters</div>
       </div>
     </div>
 
-    <div class="prompt-banner">
-      <h2>Ready to Try Your 2-Minute Assessment?</h2>
-      <p>Click the chat widget in the bottom-right corner right now and tell PulseCoach AI your fitness goal to experience conversational onboarding live.</p>
+    <div class="panel">
+      <h2>Extracted Consumer Preference Breakdown (N = 250 Verified Samples)</h2>
+      <div class="bar-row">
+        <div class="bar-label"><span>Hybrid (HEV / PHEV) — "Best of both worlds"</span><span>44%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width: 44%; background: var(--accent);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Traditional Gasoline (ICE) — "Fast refueling &amp; lower upfront price"</span><span>34%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width: 34%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Full Battery Electric (BEV) — "Home garage owners &amp; tech adopters"</span><span>22%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width: 22%; background: #8b5cf6;"></div></div>
+      </div>
     </div>
-  </main>
 
-  <!-- ===================================================================== -->
-  <!-- REQUIREMENT 4: PASTE YOUR LAB 3 CHATBOT EMBED CODE RIGHT BELOW THIS   -->
-  <!-- ===================================================================== -->
-<script> window.chtlConfig = { chatbotId: "8556557763" } </script>
-<script async data-id="8556557763" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+    <div class="panel">
+      <h2>Live AI Data Quality Gate Log (Structured Extraction Sample)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Session ID</th>
+            <th>Commute &amp; Parking</th>
+            <th>Stated Preference</th>
+            <th>Key Tipping Point</th>
+            <th>Quality Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#RES-891</td>
+            <td>35 mi/day · Apartment (No charger)</td>
+            <td>Hybrid (HEV)</td>
+            <td>Needs 15-min fast chargers nearby</td>
+            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
+          </tr>
+          <tr>
+            <td>#RES-892</td>
+            <td>18 mi/day · Single-family garage</td>
+            <td>Full EV</td>
+            <td>$5,000 tax rebate + L2 home install</td>
+            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
+          </tr>
+          <tr>
+            <td>#RES-893</td>
+            <td>"idk" / "just give me raffle code"</td>
+            <td>N/A (Straight-lining)</td>
+            <td>Refused follow-up probing</td>
+            <td><span class="tag tag-reject">Blocked (No Raffle)</span></td>
+          </tr>
+          <tr>
+            <td>#RES-894</td>
+            <td>70 mi highway · Rural area</td>
+            <td>Gasoline (ICE)</td>
+            <td>Winter range reliability &amp; towing</td>
+            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Botpress Webchat Embed -->
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/ca2ed25c-eb3d-487a-8660-d50219698291/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({
+          ...webchat,
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "ca2ed25c-eb3d-487a-8660-d50219698291"
+        })
+      )
+  </script>
 </body>
 </html>
