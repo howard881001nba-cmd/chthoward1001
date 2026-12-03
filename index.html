@@ -3,169 +3,223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseCoach AI | Conversational Fitness & Nutrition Onboarding</title>
+  <title>InsightChat AI | Conversational Market Research</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #f59e0b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d42;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--card); padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
-    .nav-btn { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; }
-    .nav-btn:hover { background: var(--primary-dark); }
-
-    .hero { max-width: 1100px; margin: 3rem auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .hero-text h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 1rem; color: var(--text); }
-    .hero-text span { color: var(--primary); }
-    .hero-text p { font-size: 1.1rem; color: var(--muted); margin-bottom: 1.8rem; }
-    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-primary { background: var(--primary); color: white; padding: 0.9rem 1.6rem; border-radius: 10px; text-decoration: none; font-weight: 700; display: inline-block; transition: 0.2s; }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-    .video-box { background: #0f172a; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); aspect-ratio: 16/9; position: relative; }
-    video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .features { max-width: 1100px; margin: 4rem auto; padding: 0 5%; }
-    .section-title { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .card { background: var(--card); padding: 2rem; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
-    .card h3 { color: var(--primary); margin-bottom: 0.6rem; font-size: 1.25rem; }
-    .card p { color: var(--muted); font-size: 0.98rem; }
-
-    /* Creative X-Factor Section */
-    .xfactor { max-width: 900px; margin: 4rem auto; padding: 2.5rem; background: var(--card); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 2px solid #ccfbf1; }
-    .toggle-bar { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
-    .toggle-btn { padding: 0.7rem 1.4rem; border: 2px solid var(--primary); border-radius: 8px; background: white; color: var(--primary); font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .toggle-btn.active { background: var(--primary); color: white; }
-    .demo-panel { background: #f1f5f9; padding: 1.5rem; border-radius: 12px; min-height: 160px; }
-    .chat-bubble { background: white; padding: 0.9rem 1.2rem; border-radius: 12px; margin-bottom: 0.8rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
-    .chat-ai { border-left: 4px solid var(--primary); }
-    .chat-user { border-right: 4px solid var(--accent); text-align: right; background: #fffbeb; }
-
-    footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 5%; margin-top: 4rem; text-align: center; }
-    .xfactor-note { max-width: 700px; margin: 0 auto 1rem auto; padding: 1rem; background: rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.95rem; color: #f8fafc; }
-
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-text h1 { font-size: 2rem; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.9); position: sticky; top: 0; z-index: 100;
     }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--primary); }
+    nav a {
+      color: var(--text); text-decoration: none; font-weight: 600;
+      padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--border);
+      transition: 0.2s; font-size: 0.9rem;
+    }
+    nav a:hover { background: var(--primary); border-color: var(--primary); }
+
+    .hero {
+      max-width: 1100px; margin: 3rem auto; padding: 0 5%;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(59, 130, 246, 0.15); color: var(--primary);
+      padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 1rem; font-weight: 800; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
+    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary); color: white; border: none; padding: 0.85rem 1.5rem;
+      border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none;
+    }
+
+    .video-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); position: relative;
+    }
+    .video-box video { width: 100%; display: block; object-fit: cover; max-height: 360px; }
+    .video-caption {
+      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--muted);
+      background: #0f1523; border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+    }
+
+    .section { max-width: 1100px; margin: 4rem auto; padding: 0 5%; }
+    .section-title { text-align: center; margin-bottom: 2rem; }
+    .section-title h2 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+    .section-title p { color: var(--muted); }
+
+    /* Interactive Comparison Toggle */
+    .toggle-container { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
+    .toggle-btn {
+      padding: 0.65rem 1.3rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .toggle-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .demo-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; max-width: 820px; margin: 0 auto;
+    }
+    .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+    .status-pill { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+    .pill-bad { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .pill-good { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+    .chat-sim { display: flex; flex-direction: column; gap: 0.9rem; }
+    .msg { padding: 0.85rem 1.1rem; border-radius: 10px; max-width: 85%; font-size: 0.95rem; }
+    .msg-bot { background: #1e293b; align-self: flex-start; border-left: 3px solid var(--primary); }
+    .msg-user { background: rgba(59, 130, 246, 0.18); align-self: flex-end; }
+    .msg-alert { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; font-size: 0.88rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .feature-card { background: var(--card); border: 1px solid var(--border); padding: 1.6rem; border-radius: 12px; }
+    .feature-card h3 { margin-bottom: 0.6rem; color: var(--accent); font-size: 1.15rem; }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem 5%; text-align: center;
+      color: var(--muted); font-size: 0.85rem; margin-top: 4rem;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">PulseCoach AI</div>
-    <!-- Multi-Page Navigation Button -->
-    <a href="program.html" class="nav-btn">How It Works &amp; Plans &rarr;</a>
+    <div class="logo">Insight<span>Chat</span> AI</div>
+    <nav>
+      <a href="program.html">Client Insights Dashboard →</a>
+    </nav>
   </header>
 
   <section class="hero">
-    <div class="hero-text">
-      <h1>Skip the 30-Question Form. <span>Just Chat</span> with Your AI Coach.</h1>
-      <p>Traditional gym intake forms are full of confusing jargon. Tell PulseCoach AI your daily routine and goals in plain English—get a tailored fitness and nutrition blueprint in 2 minutes.</p>
+    <div>
+      <span class="badge">Live Study: ICE vs. EV Consumer Preference</span>
+      <h1>Eliminate Survey Fatigue &amp; Raffle Garbage Data.</h1>
+      <p>
+        Traditional raffle surveys attract "prize hunters" who straight-line 25 questions just to enter a draw. 
+        <strong>InsightChat AI</strong> replaces static forms with a 2-minute adaptive interview—delivering an instant <strong>Driver Persona Report</strong> while verifying response quality before unlocking raffle rewards.
+      </p>
       <div class="cta-group">
-        <!-- Second Page Link -->
-        <a href="program.html" class="btn-primary">Explore Assessment Pillars</a>
+        <a href="#live-study" class="btn-primary">Try Live Study (Bottom-Right Bubble)</a>
+        <a href="program.html" class="btn-secondary">View B2B Data Output</a>
       </div>
     </div>
 
-    <!-- Requirement 1 & 2: AI-generated video auto-playing on a loop -->
     <div class="video-box">
-      <video autoplay loop muted playsinline>
-        <source src="video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      <video src="video.mp4" autoplay loop muted playsinline></video>
+      <div class="video-caption">
+        <span>Active Study: Gas vs. Electric Vehicles</span>
+        <span>Reward: Persona + $100 Raffle</span>
+      </div>
     </div>
   </section>
 
-  <section class="features">
-    <h2 class="section-title">Why Conversational Onboarding Works Better</h2>
+  <section class="section" id="live-study">
+    <div class="section-title">
+      <h2>Why GenAI Beats Traditional Raffle Forms</h2>
+      <p>Toggle below to see how our AI Data Quality Gate stops lazy responses in real time.</p>
+    </div>
+
+    <div class="toggle-container">
+      <button class="toggle-btn active" id="btn-ai" onclick="setMode('ai')">InsightChat AI (Quality-Verified)</button>
+      <button class="toggle-btn" id="btn-form" onclick="setMode('form')">Traditional Raffle Survey (Broken)</button>
+    </div>
+
+    <div class="demo-card" id="demo-display">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <section class="section">
     <div class="grid-3">
-      <div class="card">
-        <h3>Zero Fitness Jargon</h3>
-        <p>Don't know your BMR or macro split? No problem. Simply describe how you eat and move, and our AI translates it into actionable metrics.</p>
+      <div class="feature-card">
+        <h3>1. Anti-Straight-Lining Guardrail</h3>
+        <p>Detects one-word or lazy answers ("idk", "whatever") and probes naturally for real driving context before unlocking the sweepstakes code.</p>
       </div>
-      <div class="card">
-        <h3>Adaptive Follow-Up</h3>
-        <p>Unlike rigid forms, our AI asks smart follow-up questions based on your schedule, past injuries, and favorite foods.</p>
+      <div class="feature-card">
+        <h3>2. Dual-Incentive Value Exchange</h3>
+        <p>Every respondent gets 100% instant value (a tailored Driver Persona analysis) alongside conditional entry into the $100 gift card raffle.</p>
       </div>
-      <div class="card">
-        <h3>Instant Personalization</h3>
-        <p>Receive a realistic workout frequency and calorie target immediately—plus seamless handoff to a certified human coach.</p>
+      <div class="feature-card">
+        <h3>3. Unbiased Probing Logic</h3>
+        <p>Strict system guardrails prohibit leading questions, capturing genuine trade-offs between range anxiety, home charging, and upfront price.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Requirement 5: Creative "X-Factor" Interactive Feature -->
-  <section class="xfactor">
-    <h2 style="text-align:center;">Experience the Difference: Form vs. AI Chat</h2>
-    <p style="text-align:center; color: var(--muted); margin-top:0.4rem;">Click below to compare a traditional intake form with our conversational AI.</p>
-    
-    <div class="toggle-bar">
-      <button id="btn-chat" class="toggle-btn active" onclick="showMode('chat')">PulseCoach AI Chat (2 Mins)</button>
-      <button id="btn-form" class="toggle-btn" onclick="showMode('form')">Traditional Intake Form (15+ Mins)</button>
-    </div>
-
-    <div id="demo-content" class="demo-panel">
-      <div class="chat-bubble chat-ai"><strong>PulseCoach AI:</strong> Hey! Forget the numbers for a second—what does a typical workday look like for you, and what’s one goal you’d love to hit in the next 3 months?</div>
-      <div class="chat-bubble chat-user"><strong>You:</strong> I sit at a desk 9 hours a day and feel exhausted after work. I just want to lose 10 lbs without giving up iced lattes!</div>
-      <div class="chat-bubble chat-ai"><strong>PulseCoach AI:</strong> Totally doable! Keeping your iced latte is easy if we adjust lunch protein. Do you prefer 25-minute home workouts or hitting a gym 3 days a week?</div>
     </div>
   </section>
 
   <footer>
-    <!-- Requirement 5 Explanation (Under 50 words at bottom of landing page) -->
-    <div class="xfactor-note">
-      <strong>Creative X-Factor Feature:</strong> An interactive "Form vs. AI Chat" simulator allowing visitors to toggle between a tedious traditional gym questionnaire and our adaptive AI conversation, visually demonstrating how natural dialogue eliminates onboarding friction.
-    </div>
-    <p style="font-size: 0.85rem; color: #94a3b8;">&copy; 2026 PulseCoach AI. Built for ITOM 6216.</p>
+    <p><strong>InsightChat AI</strong> — Conversational Market Research Platform | Active Pilot: Automotive Powertrain Study (ICE vs. EV)</p>
+    <p style="margin-top: 0.4rem;">Interactive simulator demonstrates AI quality-gate probing versus straight-lining in traditional raffle surveys. Click the bottom-right bubble to test the live AI interviewer.</p>
   </footer>
 
   <script>
-    function showMode(mode) {
-      const panel = document.getElementById('demo-content');
-      const btnChat = document.getElementById('btn-chat');
-      const btnForm = document.getElementById('btn-form');
+    const scenarios = {
+      ai: `
+        <div class="demo-header">
+          <strong>Scenario: Respondent rushes through for the $100 Gift Card</strong>
+          <span class="status-pill pill-good">High-Validity Sample</span>
+        </div>
+        <div class="chat-sim">
+          <div class="msg msg-bot"><strong>InsightChat AI:</strong> To start, what does your typical daily commute look like, and do you have access to home or workplace charging?</div>
+          <div class="msg msg-user">idk just normal driving</div>
+          <div class="msg msg-alert">⚡ Guardrail Triggered: Vague response detected. Probing for concrete context before advancing.</div>
+          <div class="msg msg-bot"><strong>InsightChat AI:</strong> Totally fair! Roughly how many miles do you drive on a busy weekday, and do you park in a private garage or on the street?</div>
+          <div class="msg msg-user">About 40 miles round trip, and I rent an apartment with street parking only.</div>
+          <div class="msg msg-bot"><strong>InsightChat AI:</strong> Got it—street parking makes overnight EV charging tricky. Given that setup, are you leaning toward gas, hybrid, or full electric for your next car?</div>
+        </div>
+      `,
+      form: `
+        <div class="demo-header">
+          <strong>Scenario: Respondent rushes through a 25-question Likert Form</strong>
+          <span class="status-pill pill-bad">Corrupted Data (Straight-Lining)</span>
+        </div>
+        <div class="chat-sim">
+          <div class="msg msg-bot"><strong>Q14–Q22 (Matrix Grid):</strong> Rate your agreement (1–5) on EV battery degradation, public charger reliability, resale value, and tax credits.</div>
+          <div class="msg msg-user">[Clicks "3 - Neutral" on all 9 rows in 4 seconds just to reach the raffle email box]</div>
+          <div class="msg msg-alert">⚠️ Result: Brand pays out raffle incentives for unusable noise data with zero insight into actual purchase barriers.</div>
+        </div>
+      `
+    };
 
-      if (mode === 'chat') {
-        btnChat.classList.add('active');
-        btnForm.classList.remove('active');
-        panel.innerHTML = `
-          <div class="chat-bubble chat-ai"><strong>PulseCoach AI:</strong> Hey! Forget the numbers for a second—what does a typical workday look like for you, and what’s one goal you’d love to hit in the next 3 months?</div>
-          <div class="chat-bubble chat-user"><strong>You:</strong> I sit at a desk 9 hours a day and feel exhausted after work. I just want to lose 10 lbs without giving up iced lattes!</div>
-          <div class="chat-bubble chat-ai"><strong>PulseCoach AI:</strong> Totally doable! Keeping your iced latte is easy if we adjust lunch protein. Do you prefer 25-minute home workouts or hitting a gym 3 days a week?</div>
-        `;
-      } else {
-        btnForm.classList.add('active');
-        btnChat.classList.remove('active');
-        panel.innerHTML = `
-          <p style="color:#b91c1c; font-weight:700; margin-bottom:0.6rem;">⚠️ Traditional Intake Form (Page 1 of 4)</p>
-          <p style="font-size:0.9rem; color:#475569; margin-bottom:0.4rem;">1. Enter your estimated Basal Metabolic Rate (BMR): [ ________ kcal ]</p>
-          <p style="font-size:0.9rem; color:#475569; margin-bottom:0.4rem;">2. Select primary training modality: ( ) Hypertrophy ( ) Metabolic Conditioning ( ) Periodized Strength</p>
-          <p style="font-size:0.9rem; color:#475569;">3. Specify daily macronutrient ratio (Protein % / Carb % / Fat %): [ __ / __ / __ ] <em>(72% of users abandon here)</em></p>
-        `;
-      }
+    function setMode(mode) {
+      document.getElementById('demo-display').innerHTML = scenarios[mode];
+      document.getElementById('btn-ai').classList.toggle('active', mode === 'ai');
+      document.getElementById('btn-form').classList.toggle('active', mode === 'form');
     }
+    setMode('ai');
   </script>
 
-  <!-- ===================================================================== -->
-  <!-- REQUIREMENT 4: PASTE YOUR LAB 3 CHATBOT EMBED CODE RIGHT BELOW THIS   -->
-  <!-- ===================================================================== -->
-<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
-<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
-<script>
-  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/ca2ed25c-eb3d-487a-8660-d50219698291/config")
-    .then((res) => res.json())
-    .then(({ webchat }) =>
-      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "ca2ed25c-eb3d-487a-8660-d50219698291" })
-    )
-</script>
+  <!-- Botpress Webchat Embed -->
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/ca2ed25c-eb3d-487a-8660-d50219698291/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({
+          ...webchat,
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "ca2ed25c-eb3d-487a-8660-d50219698291"
+        })
+      )
+  </script>
 </body>
 </html>
