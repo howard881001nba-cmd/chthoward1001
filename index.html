@@ -31,33 +31,23 @@
     nav a:hover { background: var(--primary); border-color: var(--primary); }
 
     .hero {
-      max-width: 1100px; margin: 3rem auto; padding: 0 5%;
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
+      max-width: 820px; margin: 4rem auto; padding: 0 5%;
+      text-align: center;
     }
     .badge {
       display: inline-block; background: rgba(59, 130, 246, 0.15); color: var(--primary);
-      padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
+      padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
     }
-    h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 1rem; font-weight: 800; }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
-    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    h1 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 1.2rem; font-weight: 800; }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
     .btn-primary {
-      background: var(--primary); color: white; border: none; padding: 0.85rem 1.5rem;
+      background: var(--primary); color: white; border: none; padding: 0.85rem 1.6rem;
       border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none;
     }
     .btn-secondary {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none;
-    }
-
-    .video-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); position: relative;
-    }
-    .video-box video { width: 100%; display: block; object-fit: cover; max-height: 360px; }
-    .video-caption {
-      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--muted);
-      background: #0f1523; border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+      padding: 0.85rem 1.6rem; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none;
     }
 
     .section { max-width: 1100px; margin: 4rem auto; padding: 0 5%; }
@@ -96,7 +86,7 @@
       border-top: 1px solid var(--border); padding: 2rem 5%; text-align: center;
       color: var(--muted); font-size: 0.85rem; margin-top: 4rem;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { h1 { font-size: 2.1rem; } }
   </style>
 </head>
 <body>
@@ -109,25 +99,15 @@
   </header>
 
   <section class="hero">
-    <div>
-      <span class="badge">Live Study: ICE vs. EV Consumer Preference</span>
-      <h1>Eliminate Survey Fatigue &amp; Raffle Garbage Data.</h1>
-      <p>
-        Traditional raffle surveys attract "prize hunters" who straight-line 25 questions just to enter a draw. 
-        <strong>InsightChat AI</strong> replaces static forms with a 2-minute adaptive interview—delivering an instant <strong>Driver Persona Report</strong> while verifying response quality before unlocking raffle rewards.
-      </p>
-      <div class="cta-group">
-        <a href="#live-study" class="btn-primary">Try Live Study (Bottom-Right Bubble)</a>
-        <a href="program.html" class="btn-secondary">View B2B Data Output</a>
-      </div>
-    </div>
-
-    <div class="video-box">
-      <video src="video.mp4" autoplay loop muted playsinline></video>
-      <div class="video-caption">
-        <span>Active Study: Gas vs. Electric Vehicles</span>
-        <span>Reward: Persona + $100 Raffle</span>
-      </div>
+    <span class="badge">Live Pilot Study: ICE vs. EV Consumer Preference</span>
+    <h1>Eliminate Survey Fatigue &amp; Raffle Garbage Data.</h1>
+    <p>
+      Traditional raffle surveys attract "prize hunters" who straight-line 25 questions just to enter a draw. 
+      <strong>InsightChat AI</strong> replaces static forms with a 2-minute adaptive interview—delivering an instant <strong>Driver Persona Report</strong> while verifying response quality before unlocking the $100 gift card raffle.
+    </p>
+    <div class="cta-group">
+      <a href="#live-study" class="btn-primary">Try Live Study (Bottom-Right Bubble)</a>
+      <a href="program.html" class="btn-secondary">View B2B Data Output</a>
     </div>
   </section>
 
