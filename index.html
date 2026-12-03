@@ -158,7 +158,14 @@
   <!-- ===================================================================== -->
   <!-- REQUIREMENT 4: PASTE YOUR LAB 3 CHATBOT EMBED CODE RIGHT BELOW THIS   -->
   <!-- ===================================================================== -->
-<script> window.chtlConfig = { chatbotId: "8556557763" } </script>
-<script async data-id="8556557763" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/ca2ed25c-eb3d-487a-8660-d50219698291/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "ca2ed25c-eb3d-487a-8660-d50219698291" })
+    )
+</script>
 </body>
 </html>
