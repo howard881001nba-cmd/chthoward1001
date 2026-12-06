@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Insights Dashboard | InsightChat AI</title>
+  <title>Collected Data &amp; Spreadsheet Export | InsightChat AI</title>
   <style>
     :root {
       --bg: #0b0f19;
       --card: #131a2a;
+      --panel: #0f1523;
       --border: #232d42;
       --primary: #3b82f6;
       --accent: #10b981;
@@ -17,43 +18,60 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 5%; border-bottom: 1px solid var(--border); background: rgba(11, 15, 25, 0.9);
+      padding: 1rem 4%; border-bottom: 1px solid var(--border); background: rgba(11, 15, 25, 0.95);
     }
-    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo { font-size: 1.35rem; font-weight: 800; }
     .logo span { color: var(--primary); }
     nav a {
       color: var(--text); text-decoration: none; font-weight: 600;
-      padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.9rem;
+      padding: 0.45rem 0.95rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.88rem;
     }
     nav a:hover { background: var(--primary); border-color: var(--primary); }
 
-    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
-    .page-header { margin-bottom: 2rem; }
-    .page-header h1 { font-size: 2.1rem; margin-bottom: 0.4rem; }
-    .page-header p { color: var(--muted); }
+    .container { max-width: 1240px; margin: 2rem auto; padding: 0 3%; }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem;
+    }
+    .page-header h1 { font-size: 1.95rem; margin-bottom: 0.3rem; }
+    .page-header p { color: var(--muted); font-size: 0.95rem; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
-    .kpi-card { background: var(--card); border: 1px solid var(--border); padding: 1.4rem; border-radius: 12px; }
-    .kpi-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
-    .kpi-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
-    .kpi-sub { font-size: 0.8rem; color: var(--accent); margin-top: 0.2rem; }
+    .export-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-export {
+      background: var(--accent); color: #06281e; border: none; padding: 0.7rem 1.3rem;
+      border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-export:hover { opacity: 0.9; }
+    .btn-clear {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.7rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
 
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; }
-    .panel h2 { font-size: 1.3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); padding: 1.3rem; border-radius: 12px; }
+    .kpi-label { color: var(--muted); font-size: 0.83rem; margin-bottom: 0.25rem; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; color: var(--primary); }
+    .kpi-sub { font-size: 0.78rem; color: var(--accent); margin-top: 0.2rem; }
 
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
-    th, td { padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .tag { padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; margin-bottom: 2rem; overflow-x: auto; }
+    .panel-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+    .panel-top h2 { font-size: 1.2rem; }
+
+    .filter-select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem; border-radius: 8px; font-size: 0.85rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; min-width: 860px; }
+    th, td { padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; background: var(--panel); }
+    .tag { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
     .tag-pass { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
     .tag-reject { background: rgba(239, 68, 68, 0.15); color: #f87171; }
-
-    .bar-row { margin-bottom: 1rem; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.3rem; }
-    .bar-bg { background: #1e293b; height: 10px; border-radius: 6px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 6px; }
+    .tag-live { background: rgba(59, 130, 246, 0.2); color: #93c5fd; margin-left: 0.35rem; }
   </style>
 </head>
 <body>
@@ -61,17 +79,28 @@
   <header>
     <div class="logo">Insight<span>Chat</span> AI</div>
     <nav>
-      <a href="index.html">← Back to Respondent Study</a>
+      <a href="index.html">← Back to Survey Studio</a>
     </nav>
   </header>
 
   <div class="container">
     <div class="page-header">
-      <h1>B2B Client Insights: Automotive Powertrain Study</h1>
-      <p>Sample executive dashboard showing how unstructured interviews are converted into verified market research data.</p>
+      <div>
+        <h1>Collected Interview Data &amp; Spreadsheet Export</h1>
+        <p>Structured respondent insights extracted from live AI conversations, ready for CSV / Excel export.</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn-export" onclick="exportToCSV()">📥 Export to Spreadsheet (.CSV)</button>
+        <button class="btn-clear" onclick="clearLiveSessions()">Reset Live Test Rows</button>
+      </div>
     </div>
 
     <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Verified Responses</div>
+        <div class="kpi-value" id="kpi-total">6</div>
+        <div class="kpi-sub">Synced live from Survey Studio</div>
+      </div>
       <div class="kpi-card">
         <div class="kpi-label">Completion Rate</div>
         <div class="kpi-value">84.2%</div>
@@ -80,83 +109,173 @@
       <div class="kpi-card">
         <div class="kpi-label">Prize-Hunter Spam Blocked</div>
         <div class="kpi-value" style="color: var(--warn);">19.5%</div>
-        <div class="kpi-sub">Saved $1,950 in wasted raffle rewards</div>
+        <div class="kpi-sub">Zero raffle codes leaked to bots/spam</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Avg. Interview Duration</div>
-        <div class="kpi-value" style="color: var(--accent);">2m 15s</div>
-        <div class="kpi-sub">4.6 conversational turns per user</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Top EV Adoption Barrier</div>
-        <div class="kpi-value" style="font-size: 1.4rem; padding-top: 0.3rem;">Home Charging</div>
-        <div class="kpi-sub">Cited by 62% of apartment renters</div>
+        <div class="kpi-label">Export Format Ready</div>
+        <div class="kpi-value" style="color: var(--accent); font-size: 1.5rem; padding-top: 0.25rem;">UTF-8 CSV</div>
+        <div class="kpi-sub">Compatible with Excel, Sheets, R &amp; Python</div>
       </div>
     </div>
 
     <div class="panel">
-      <h2>Extracted Consumer Preference Breakdown (N = 250 Verified Samples)</h2>
-      <div class="bar-row">
-        <div class="bar-label"><span>Hybrid (HEV / PHEV) — "Best of both worlds"</span><span>44%</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width: 44%; background: var(--accent);"></div></div>
+      <div class="panel-top">
+        <h2>Structured Respondent Dataset (All Scenarios)</h2>
+        <div>
+          <label for="study-filter" style="font-size: 0.85rem; color: var(--muted); margin-right: 0.4rem;">Filter Study:</label>
+          <select id="study-filter" class="filter-select" onchange="renderTable()">
+            <option value="ALL">All Survey Scenarios</option>
+            <option value="Automotive">🚗 Automotive (ICE vs. EV)</option>
+            <option value="SaaS">💻 B2B SaaS Churn</option>
+            <option value="Cold Brew">☕ Beverage Concept Test</option>
+          </select>
+        </div>
       </div>
-      <div class="bar-row">
-        <div class="bar-label"><span>Traditional Gasoline (ICE) — "Fast refueling &amp; lower upfront price"</span><span>34%</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width: 34%;"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-label"><span>Full Battery Electric (BEV) — "Home garage owners &amp; tech adopters"</span><span>22%</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width: 22%; background: #8b5cf6;"></div></div>
-      </div>
-    </div>
 
-    <div class="panel">
-      <h2>Live AI Data Quality Gate Log (Structured Extraction Sample)</h2>
       <table>
         <thead>
           <tr>
             <th>Session ID</th>
-            <th>Commute &amp; Parking</th>
-            <th>Stated Preference</th>
-            <th>Key Tipping Point</th>
-            <th>Quality Gate</th>
+            <th>Survey Study</th>
+            <th>Turn 1: Context / Routine</th>
+            <th>Turn 2: Preference / Pain Point</th>
+            <th>Turn 3–4: Barrier &amp; Tipping Point</th>
+            <th>Quality Gate &amp; Code</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>#RES-891</td>
-            <td>35 mi/day · Apartment (No charger)</td>
-            <td>Hybrid (HEV)</td>
-            <td>Needs 15-min fast chargers nearby</td>
-            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
-          </tr>
-          <tr>
-            <td>#RES-892</td>
-            <td>18 mi/day · Single-family garage</td>
-            <td>Full EV</td>
-            <td>$5,000 tax rebate + L2 home install</td>
-            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
-          </tr>
-          <tr>
-            <td>#RES-893</td>
-            <td>"idk" / "just give me raffle code"</td>
-            <td>N/A (Straight-lining)</td>
-            <td>Refused follow-up probing</td>
-            <td><span class="tag tag-reject">Blocked (No Raffle)</span></td>
-          </tr>
-          <tr>
-            <td>#RES-894</td>
-            <td>70 mi highway · Rural area</td>
-            <td>Gasoline (ICE)</td>
-            <td>Winter range reliability &amp; towing</td>
-            <td><span class="tag tag-pass">Verified (Code Issued)</span></td>
-          </tr>
-        </tbody>
+        <tbody id="dataset-tbody"></tbody>
       </table>
     </div>
   </div>
 
-  <!-- Botpress Webchat Embed -->
+  <script>
+    const baselineRows = [
+      {
+        id: "#RES-891",
+        study: "Gasoline (ICE) vs. Electric Vehicle (EV) Purchase Drivers",
+        q1: "35 mi/day highway commute; apartment street parking (no charger)",
+        q2: "Hybrid (HEV) — wants fuel savings without home-charging anxiety",
+        q3: "Needs 15-min fast chargers nearby + $5,000 upfront tax rebate",
+        status: "Verified (Code Issued)",
+        code: "RAFFLE-EV2026-PASS",
+        isLive: false
+      },
+      {
+        id: "#RES-892",
+        study: "Gasoline (ICE) vs. Electric Vehicle (EV) Purchase Drivers",
+        q1: "18 mi/day suburban commute; single-family home garage",
+        q2: "Full Battery EV — wants home charging convenience & low maintenance",
+        q3: "Concerned about winter range drop; L2 charger rebate tips decision",
+        status: "Verified (Code Issued)",
+        code: "RAFFLE-EV2026-PASS",
+        isLive: false
+      },
+      {
+        id: "#RES-893",
+        study: "Gasoline (ICE) vs. Electric Vehicle (EV) Purchase Drivers",
+        q1: "\"idk\" / \"whatever, just give me the raffle code\"",
+        q2: "Refused follow-up probing (Straight-lining attempt)",
+        q3: "Blocked by Anti-Straight-Lining Gate",
+        status: "Blocked (No Raffle)",
+        code: "NONE",
+        isLive: false
+      },
+      {
+        id: "#RES-410",
+        study: "B2B Project Management Software Churn & Retention Drivers",
+        q1: "15-person product team; weekly sprint tracking & client reviews",
+        q2: "Guest client seats doubled monthly bill unexpectedly",
+        q3: "Switching to Linear/Notion unless read-only client seats are free",
+        status: "Verified (Code Issued)",
+        code: "RAFFLE-SAAS2026",
+        isLive: false
+      },
+      {
+        id: "#RES-205",
+        study: "Ready-to-Drink Functional Cold Brew Concept & Pricing Test",
+        q1: "Iced americano or canned cold brew daily at 8 AM",
+        q2: "Strictly avoids >5g sugar; interested in L-theanine focus blend",
+        q3: "Willing to pay $3.75/can; stops buying above $4.75/can",
+        status: "Verified (Code Issued)",
+        code: "RAFFLE-BREW2026",
+        isLive: false
+      }
+    ];
+
+    function getAllRows() {
+      let liveRows = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem('insightchat_live_sessions') || '[]');
+        liveRows = stored.map(s => ({
+          id: s.id,
+          study: s.study,
+          q1: s.q1,
+          q2: s.q2,
+          q3: [s.q3, s.q4].filter(Boolean).join(' | '),
+          status: s.status,
+          code: s.code,
+          isLive: true
+        }));
+      } catch (e) {}
+      return [...liveRows, ...baselineRows];
+    }
+
+    function renderTable() {
+      const filter = document.getElementById('study-filter').value;
+      const rows = getAllRows().filter(r => filter === 'ALL' || r.study.toLowerCase().includes(filter.toLowerCase()));
+      document.getElementById('kpi-total').textContent = rows.filter(r => r.status.includes('Verified')).length;
+
+      const tbody = document.getElementById('dataset-tbody');
+      tbody.innerHTML = rows.map(r => {
+        const isPass = r.status.includes('Verified');
+        return `
+          <tr>
+            <td><strong>${r.id}</strong>${r.isLive ? '<span class="tag tag-live">NEW LIVE</span>' : ''}</td>
+            <td>${r.study}</td>
+            <td>${r.q1}</td>
+            <td>${r.q2}</td>
+            <td>${r.q3}</td>
+            <td>
+              <span class="tag ${isPass ? 'tag-pass' : 'tag-reject'}">${r.status}</span>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem;">Code: ${r.code}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportToCSV() {
+      const rows = getAllRows();
+      const headers = ["Session ID", "Survey Study", "Turn 1 Context", "Turn 2 Preference/Pain Point", "Turn 3-4 Barrier & Tipping Point", "Quality Status", "Raffle Code"];
+      const csvLines = [headers.join(",")];
+
+      rows.forEach(r => {
+        const line = [r.id, r.study, r.q1, r.q2, r.q3, r.status, r.code]
+          .map(val => `"${String(val || '').replace(/"/g, '""')}"`)
+          .join(",");
+        csvLines.push(line);
+      });
+
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `InsightChat_AI_Survey_Export_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearLiveSessions() {
+      localStorage.removeItem('insightchat_live_sessions');
+      renderTable();
+    }
+
+    renderTable();
+  </script>
+
+  <!-- Botpress Floating Bubble -->
   <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
   <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
   <script>
