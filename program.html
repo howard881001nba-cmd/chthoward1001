@@ -222,7 +222,14 @@
 
     function renderTable() {
       const filter = document.getElementById('study-filter').value;
-      const rows = getAllRows().filter(r => filter === 'ALL' || r.study.toLowerCase().includes(filter.toLowerCase()));
+      const rows = getAllRows().filter(r => {
+  if (filter === 'ALL') return true;
+  const s = (r.study || '').toLowerCase();
+  if (filter === 'Automotive') return s.includes('automotive') || s.includes('gasoline') || s.includes('electric vehicle') || s.includes('ev');
+  if (filter === 'SaaS') return s.includes('saas') || s.includes('software') || s.includes('churn');
+  if (filter === 'Cold Brew') return s.includes('cold brew') || s.includes('beverage') || s.includes('coffee');
+  return s.includes(filter.toLowerCase());
+});
       document.getElementById('kpi-total').textContent = rows.filter(r => r.status.includes('Verified')).length;
 
       const tbody = document.getElementById('dataset-tbody');
