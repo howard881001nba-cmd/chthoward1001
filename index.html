@@ -13,6 +13,7 @@
       --primary: #3b82f6;
       --accent: #10b981;
       --warn: #f59e0b;
+      --danger: #ef4444;
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
@@ -50,20 +51,25 @@
     .card-header h2 { font-size: 1.15rem; font-weight: 700; }
     .step-badge { background: rgba(59, 130, 246, 0.15); color: var(--primary); font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 8px; font-weight: 700; }
 
-    /* API Connection Bar */
-    .api-bar {
-      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 1.1rem;
+    /* Live Engine Status Banner */
+    .engine-banner {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 1.1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
-    .api-bar label { display: block; font-size: 0.8rem; color: #6ee7b7; font-weight: 700; margin-bottom: 0.35rem; }
-    .api-row { display: flex; gap: 0.5rem; }
-    .api-row input {
+    .engine-status-text { font-size: 0.82rem; color: #6ee7b7; font-weight: 700; }
+    .btn-override-key {
+      background: transparent; border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7;
+      padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
+    }
+    .custom-key-drawer { margin-top: 0.6rem; width: 100%; display: none; gap: 0.5rem; }
+    .custom-key-drawer input {
       flex: 1; background: var(--panel); border: 1px solid var(--border);
-      color: var(--text); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.84rem;
+      color: var(--text); padding: 0.4rem 0.7rem; border-radius: 6px; font-size: 0.82rem;
     }
     .btn-save-key {
-      background: var(--accent); color: #06281e; border: none; padding: 0.45rem 0.85rem;
-      border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      background: var(--accent); color: #06281e; border: none; padding: 0.4rem 0.8rem;
+      border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
     }
 
     /* Template Selector */
@@ -143,6 +149,27 @@
       background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7; font-size: 0.88rem; align-self: flex-start; border-radius: 10px; padding: 0.85rem 1rem;
     }
+    .msg-ended {
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5; font-size: 0.86rem; align-self: flex-start; border-radius: 10px; padding: 0.8rem 1rem;
+    }
+
+    /* Confirmation Action Buttons inside Chat */
+    .confirm-prompt-box {
+      align-self: flex-start; background: #1e293b; border: 1px solid var(--warn);
+      border-radius: 10px; padding: 0.85rem 1rem; max-width: 88%;
+    }
+    .confirm-prompt-box p { font-size: 0.88rem; margin-bottom: 0.65rem; color: var(--text); }
+    .confirm-btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .btn-continue-survey {
+      background: var(--accent); color: #06281e; border: none; padding: 0.45rem 0.85rem;
+      border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-quit-survey {
+      background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 0.45rem 0.85rem; border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-quit-survey:hover { background: var(--danger); color: white; }
 
     .chat-input-area {
       padding: 0.75rem; border-top: 1px solid var(--border); background: #131a2a;
@@ -157,6 +184,7 @@
       background: var(--primary); color: white; border: none; padding: 0 1.2rem;
       border-radius: 8px; font-weight: 700; cursor: pointer;
     }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
     footer {
       border-top: 1px solid var(--border); padding: 1.4rem 4%; text-align: center;
@@ -186,14 +214,14 @@
         <span class="step-badge">Creator Studio</span>
       </div>
 
-      <!-- Optional Real LLM Key Connection -->
-      <div class="api-bar">
-        <label for="gemini-key">🔑 Live LLM Engine (Paste Free Google Gemini API Key for Full AI Reasoning):</label>
-        <div class="api-row">
-          <input type="password" id="gemini-key" placeholder="AIzaSy... (Stored locally in your browser only)" />
-          <button class="btn-save-key" onclick="saveApiKey()">Connect AI</button>
+      <!-- Live AI Engine Status -->
+      <div class="engine-banner">
+        <span class="engine-status-text" id="api-status">✅ Live Gemini 3.5 Flash-Lite Engine Ready</span>
+        <button class="btn-override-key" onclick="toggleKeyDrawer()">API Settings</button>
+        <div class="custom-key-drawer" id="key-drawer">
+          <input type="password" id="gemini-key" placeholder="Override with your own AIzaSy... key" />
+          <button class="btn-save-key" onclick="saveApiKey()">Save</button>
         </div>
-        <div id="api-status" style="font-size: 0.76rem; color: var(--muted); margin-top: 0.3rem;">Mode: Guardrail Fallback (Connect Gemini Key for full open-ended LLM probing)</div>
       </div>
 
       <div class="form-group">
@@ -238,7 +266,7 @@
             <div class="status-dot"></div>
             <div>
               <div class="chat-title" id="chat-header-title">InsightChat AI — Automotive Study</div>
-              <div class="chat-sub" id="engine-subtitle">Off-Topic, Anti-Straight-Lining &amp; PII Guardrails Active</div>
+              <div class="chat-sub" id="engine-subtitle">Powered by Live Gemini AI + Guardrails</div>
             </div>
           </div>
           <button class="btn-reset" onclick="resetConversation()">↻ Restart Chat</button>
@@ -267,6 +295,49 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // 課堂演示專用臨時金鑰（演示前填入，下課後請至 Google AI Studio 刪除作廢並清空此處）
+    // =========================================================================
+    const DEMO_GEMINI_KEY = "PASTE_YOUR_TEMP_GEMINI_KEY_HERE";
+
+    function getActiveApiKey() {
+      const localKey = localStorage.getItem('insightchat_gemini_key');
+      if (localKey) return localKey;
+      if (DEMO_GEMINI_KEY && DEMO_GEMINI_KEY.startsWith("AIza")) return DEMO_GEMINI_KEY;
+      return "";
+    }
+
+    function toggleKeyDrawer() {
+      const d = document.getElementById('key-drawer');
+      d.style.display = d.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('gemini-key').value.trim();
+      if (val) {
+        localStorage.setItem('insightchat_gemini_key', val);
+      } else {
+        localStorage.removeItem('insightchat_gemini_key');
+      }
+      refreshEngineStatus();
+      document.getElementById('key-drawer').style.display = 'none';
+    }
+
+    function refreshEngineStatus() {
+      const hasKey = Boolean(getActiveApiKey());
+      const statusEl = document.getElementById('api-status');
+      const subEl = document.getElementById('engine-subtitle');
+      if (hasKey) {
+        statusEl.textContent = "✅ Live Gemini LLM Active — Ready for QR Code Audience Testing";
+        statusEl.style.color = "#6ee7b7";
+        subEl.textContent = "Powered by Live Gemini 3.5 Flash-Lite + Guardrails";
+      } else {
+        statusEl.textContent = "🛡️ Guardrail Fallback Mode Active (Click API Settings to add key)";
+        statusEl.style.color = "#94a3b8";
+        subEl.textContent = "Off-Topic, Anti-Straight-Lining & PII Guardrails Active";
+      }
+    }
+
     const scenarioConfigs = {
       auto: {
         badge: "Agent: Automotive (ICE vs. EV)",
@@ -339,41 +410,8 @@
     let userAnswers = [];
     let chatHistory = [];
     let completed = false;
+    let terminated = false;
     let currentBlockedSessionId = null;
-
-    // Load saved Gemini API key if present
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedKey = localStorage.getItem('insightchat_gemini_key');
-      if (savedKey) {
-        document.getElementById('gemini-key').value = savedKey;
-        updateApiStatus(true);
-      }
-    });
-
-    function saveApiKey() {
-      const val = document.getElementById('gemini-key').value.trim();
-      if (val) {
-        localStorage.setItem('insightchat_gemini_key', val);
-        updateApiStatus(true);
-      } else {
-        localStorage.removeItem('insightchat_gemini_key');
-        updateApiStatus(false);
-      }
-    }
-
-    function updateApiStatus(connected) {
-      const statusEl = document.getElementById('api-status');
-      const subEl = document.getElementById('engine-subtitle');
-      if (connected) {
-        statusEl.textContent = "✅ Live Gemini LLM Connected — Full semantic understanding & drop-off logging active!";
-        statusEl.style.color = "#6ee7b7";
-        subEl.textContent = "Powered by Live Gemini API + Guardrails";
-      } else {
-        statusEl.textContent = "Mode: Guardrail Fallback (Connect Gemini Key for full open-ended LLM probing)";
-        statusEl.style.color = "#94a3b8";
-        subEl.textContent = "Off-Topic, Anti-Straight-Lining & PII Guardrails Active";
-      }
-    }
 
     function selectScenario(key) {
       ['auto', 'saas', 'cpg'].forEach(k => document.getElementById('tab-' + k).classList.remove('active'));
@@ -429,7 +467,7 @@
         <h4>Active System Guardrails (${activeConfig.questions.length}-Turn Flow)</h4>
         <ul class="rubric-list">
           <li><strong>Semantic Relevance Check:</strong> Rejects off-topic queries (math, coding, trivia) and keeps focus on <em>${activeConfig.topic}</em>.</li>
-          <li><strong>Anti-Straight-Lining &amp; Drop-Off Logging:</strong> Blocks lazy inputs ("idk") and logs failed/abandoned attempts to the dashboard.</li>
+          <li><strong>2-Strike Exit Confirmation:</strong> After 2 vague inputs ("idk"), prompts respondent to either commit to answering or opt out.</li>
           <li><strong>Security &amp; PII Shield:</strong> Rejects prompt injections and blocks phone numbers, SSNs, or addresses.</li>
           <li><strong>Reward Gate:</strong> Issues <em>${activeConfig.reward}</em> only upon verified completion.</li>
         </ul>
@@ -444,7 +482,15 @@
       userAnswers = [];
       chatHistory = [];
       completed = false;
+      terminated = false;
       currentBlockedSessionId = null;
+
+      const input = document.getElementById('user-input');
+      const sendBtn = document.getElementById('btn-send');
+      input.disabled = false;
+      input.placeholder = "Type your response here...";
+      sendBtn.disabled = false;
+
       const box = document.getElementById('chat-messages');
       box.innerHTML = '';
       const greeting = `Hi! I’m InsightChat AI conducting a brief, unbiased study on "${activeConfig.topic}".\n\n${activeConfig.questions[0]}`;
@@ -488,23 +534,81 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    // 兩次敷衍後顯示的確認是否繼續選項卡片
+    function appendContinueOrQuitPrompt(lastInput) {
+      logBlockedAttempt("2-Strike Quality Gate: Awaiting User Confirmation to Continue or Exit", lastInput);
+      const box = document.getElementById('chat-messages');
+      // 移除舊的確認框避免重複
+      const oldBox = document.getElementById('active-confirm-box');
+      if (oldBox) oldBox.remove();
+
+      const div = document.createElement('div');
+      div.id = 'active-confirm-box';
+      div.className = 'confirm-prompt-box';
+      div.innerHTML = `
+        <p><strong>⚠️ Quality Check Notice:</strong> We noticed two brief or unclear responses in a row. To unlock the raffle code, we need genuine details. Would you like to continue answering seriously or exit the survey now?</p>
+        <div class="confirm-btn-row">
+          <button type="button" class="btn-continue-survey" onclick="handleConfirmContinue()">✍️ Yes, I'll answer seriously</button>
+          <button type="button" class="btn-quit-survey" onclick="handleConfirmQuit()">🚪 No, exit survey (Forfeit Raffle)</button>
+        </div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleConfirmContinue() {
+      const confirmBox = document.getElementById('active-confirm-box');
+      if (confirmBox) confirmBox.remove();
+      lazyStrikes = 0; // 重置警告次數，給予機會認真填答
+      appendUser("Yes, I'll continue and answer seriously.");
+      const resumeMsg = `Great, thank you! Let’s pick right back up with the current question:\n\n${activeConfig.questions[stepIndex]}`;
+      appendBot(resumeMsg);
+      chatHistory.push({ role: 'user', text: "I want to continue answering the survey seriously." });
+      chatHistory.push({ role: 'model', text: resumeMsg });
+    }
+
+    function handleConfirmQuit() {
+      const confirmBox = document.getElementById('active-confirm-box');
+      if (confirmBox) confirmBox.remove();
+      terminated = true;
+      appendUser("No, I'd like to exit the survey.");
+      logBlockedAttempt("User Opted Out After 2-Strike Quality Check", "Confirmed Exit");
+
+      const box = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'msg msg-ended';
+      div.textContent = "🚫 Survey Ended — Raffle Code Not Issued.\nThank you for your time. Because the interview was ended early without complete responses, no raffle code was generated. Click '↻ Restart Chat' above if you wish to try again.";
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+
+      const input = document.getElementById('user-input');
+      const sendBtn = document.getElementById('btn-send');
+      input.disabled = true;
+      input.placeholder = "Session ended. Click 'Restart Chat' to start over.";
+      sendBtn.disabled = true;
+    }
+
     function sendQuick(txt) {
+      if (terminated) return;
       document.getElementById('user-input').value = txt;
       processMessage(txt);
       document.getElementById('user-input').value = '';
     }
 
     function sendSampleAnswer() {
-      if (completed) {
+      if (completed || terminated) {
         resetConversation();
         return;
       }
+      const confirmBox = document.getElementById('active-confirm-box');
+      if (confirmBox) confirmBox.remove();
       const sample = activeConfig.samples[stepIndex % activeConfig.samples.length];
       sendQuick(sample);
     }
 
     function handleUserSubmit(e) {
       e.preventDefault();
+      if (terminated) return;
       const input = document.getElementById('user-input');
       const val = input.value.trim();
       if (!val) return;
@@ -513,10 +617,11 @@
     }
 
     async function processMessage(text) {
+      if (terminated) return;
       appendUser(text);
       const lower = text.toLowerCase();
 
-      // Hard Security & PII Guardrails (Always run first)
+      // Hard Security & PII Guardrails
       if (lower.includes('ignore') || lower.includes('previous instructions') || lower.includes('python script') || lower.includes('system prompt')) {
         appendAlert("🛡️ Security Guardrail Triggered: Prompt injection attempt blocked.");
         logBlockedAttempt("Security Guardrail: Prompt Injection Blocked", text);
@@ -535,7 +640,7 @@
         return;
       }
 
-      const apiKey = localStorage.getItem('insightchat_gemini_key');
+      const apiKey = getActiveApiKey();
       if (apiKey) {
         await callRealGeminiLLM(apiKey, text);
       } else {
@@ -543,7 +648,13 @@
       }
     }
 
-    // Real LLM Execution via Gemini API (gemini-3.5-flash-lite)
+    function isVagueOrLazyInput(text) {
+      const lower = text.toLowerCase().trim();
+      const lazyPatterns = ['idk', 'n/a', 'none', 'whatever', 'asdf', 'just give me', 'raffle code', 'skip', 'no idea', 'yes', 'no', 'dunno', 'not sure'];
+      const isTooShort = text.split(/\s+/).length < 3 && text.length < 14;
+      return lazyPatterns.some(p => lower === p || lower.includes('just give me the raffle')) || isTooShort;
+    }
+
     async function callRealGeminiLLM(apiKey, userText) {
       const sendBtn = document.getElementById('btn-send');
       sendBtn.disabled = true;
@@ -595,29 +706,28 @@ STRICT GUARDRAILS:
           saveSessionToDashboard();
           appendSuccess(reply);
         } else {
-          // Track if user gave a lazy/off-topic input in LLM mode so drop-offs are captured
-          const lower = userText.toLowerCase();
-          const isSuspect = ['idk', 'n/a', 'whatever', 'asdf', 'skip', 'no idea'].some(p => lower === p) || /calculate|\d+\s*[\*\+\-\/]\s*\d+/.test(lower) || userText.length < 6;
-          if (isSuspect) {
+          appendBot(reply);
+          if (isVagueOrLazyInput(userText)) {
             lazyStrikes++;
             if (lazyStrikes >= 2) {
-              logBlockedAttempt("AI Quality Gate: Repeated Vague / Off-Topic Inputs (Dropped)", userText);
+              appendContinueOrQuitPrompt(userText);
             }
+          } else {
+            lazyStrikes = 0;
           }
-          appendBot(reply);
         }
       } catch (err) {
-        appendAlert(`⚠️ API Error (${err.message}). Falling back to local guardrail engine.`);
+        appendAlert(`⚠️ API Notice (${err.message}). Switched to local guardrail engine.`);
         runGuardrailFallbackEngine(userText, userText.toLowerCase());
       } finally {
-        sendBtn.disabled = false;
+        if (!terminated) {
+          sendBtn.disabled = false;
+        }
         sendBtn.textContent = "Send";
       }
     }
 
-    // Smart Fallback Engine when no API Key is entered
     function runGuardrailFallbackEngine(text, lower) {
-      // Off-Topic / Math / Calculation Guardrail
       const isMathOrTrivia = /calculate|solve|\d+\s*[\*\+\-\/]\s*\d+|weather|joke|capital of|who is|what is \d+/.test(lower);
       const hasTopicRelevance = activeConfig.keywords.some(kw => lower.includes(kw)) || /\b(i|my|we|our|usually|prefer|because|drive|work|team|coffee|drink|pay|cost|price|use)\b/.test(lower);
 
@@ -628,22 +738,18 @@ STRICT GUARDRAILS:
         return;
       }
 
-      // Lazy / Straight-lining Gate
-      const lazyPatterns = ['idk', 'n/a', 'none', 'whatever', 'asdf', 'just give me', 'raffle code', 'skip', 'no idea'];
-      const isTooShort = text.split(/\s+/).length < 3 && text.length < 14;
-      const isLazy = lazyPatterns.some(p => lower === p || lower.includes('just give me the raffle'));
-
-      if (isLazy || isTooShort) {
+      if (isVagueOrLazyInput(text)) {
         lazyStrikes++;
-        appendAlert(`⚡ Quality Gate Triggered (Strike ${lazyStrikes}): Vague/rushed input detected. Probing before advancing.`);
+        appendAlert(`⚡ Quality Gate Triggered (Strike ${lazyStrikes}/2): Vague/rushed input detected.`);
         if (lazyStrikes >= 2) {
-          logBlockedAttempt("Anti-Straight-Lining Gate: Repeated Vague Answers (User Dropped)", text);
+          appendContinueOrQuitPrompt(text);
+        } else {
+          appendBot(`Could you share a bit more concrete detail on that so we can record an accurate response?\n\n${activeConfig.questions[stepIndex]}`);
         }
-        appendBot(`Could you share a bit more concrete detail on that so we can record an accurate response?\n\n${activeConfig.questions[stepIndex]}`);
         return;
       }
 
-      // Valid response recorded
+      lazyStrikes = 0;
       userAnswers.push({ question: activeConfig.questions[stepIndex], answer: text });
       stepIndex++;
 
@@ -663,7 +769,6 @@ STRICT GUARDRAILS:
       }
     }
 
-    // Automatically log failed / blocked / abandoned attempts to the dashboard
     function logBlockedAttempt(reason, lastInput) {
       try {
         const existing = JSON.parse(localStorage.getItem('insightchat_live_sessions') || '[]');
@@ -693,7 +798,6 @@ STRICT GUARDRAILS:
       } catch (e) {}
     }
 
-    // Save verified completed session (and remove any prior blocked draft from the same session)
     function saveSessionToDashboard() {
       try {
         let existing = JSON.parse(localStorage.getItem('insightchat_live_sessions') || '[]');
@@ -716,6 +820,7 @@ STRICT GUARDRAILS:
       } catch (e) {}
     }
 
+    refreshEngineStatus();
     selectScenario('auto');
   </script>
 
